@@ -1,0 +1,24 @@
+{
+	"header-template": {
+		"prefix": "header-template",
+		"body": [
+			"#ifndef ${RELATIVE_FILEPATH/^([^\\/.\\ -]+)[\\/.\\ -]|([^\\/.\\ -]+)[\\/.\\ -]|([^\\/.\\ -]+)/${1:/upcase}${2:+_}${2:/upcase}${3:+_}${3:/upcase}/g}",
+			"#define ${RELATIVE_FILEPATH/^([^\\/.\\ -]+)[\\/.\\ -]|([^\\/.\\ -]+)[\\/.\\ -]|([^\\/.\\ -]+)/${1:/upcase}${2:+_}${2:/upcase}${3:+_}${3:/upcase}/g}",
+			"",
+			"namespace DevolV2 {",
+			"",
+			"} // DevolV2",
+			"",
+			"#endif // ${RELATIVE_FILEPATH/^([^\\/.\\ -]+)[\\/.\\ -]|([^\\/.\\ -]+)[\\/.\\ -]|([^\\/.\\ -]+)/${1:/upcase}${2:+_}${2:/upcase}${3:+_}${3:/upcase}/g}",
+			""
+		],
+		"description": "Header Template"
+	},
+	"header-guard": {
+		"prefix": "header-guard",
+		"body": [
+			"${RELATIVE_FILEPATH/^([^\\/.\\ -]+)[\\/.\\ -]|([^\\/.\\ -]+)[\\/.\\ -]|([^\\/.\\ -]+)/${1:/upcase}${2:+_}${2:/upcase}${3:+_}${3:/upcase}/g}"
+		],
+		"description": "Header Guard"
+	}
+}
