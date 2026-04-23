@@ -1,53 +1,55 @@
-# Please refer to the site for more option
-# https://releases.llvm.org/21.1.0//tools/clang/tools/extra/docs/clang-tidy/checks/list.html
+# Pure Google C++ Style naming conventions.
+# https://google.github.io/styleguide/cppguide.html#Naming
+# https://releases.llvm.org/21.1.0/tools/clang/tools/extra/docs/clang-tidy/checks/list.html
 
-Checks: 'readability-identifier-naming,readability-braces-around-statements'
+Checks: 'google-*,readability-identifier-naming,readability-braces-around-statements,performance-*,bugprone-*,-readability-magic-numbers'
+
 CheckOptions:
-  # UPPER_CASE
-  - key: readability-identifier-naming.MacroDefinitionCase
-    value: UPPER_CASE
-  - key: readability-identifier-naming.EnumConstantCase
-    value: UPPER_CASE
-  - key: readability-identifier-naming.ScopedEnumConstantCase
-    value: UPPER_CASE
-  # CamelCase
-  - key: readability-identifier-naming.NamespaceCase
-    value: CamelCase
-  - key: readability-identifier-naming.StructCase
-    value: CamelCase
-  - key: readability-identifier-naming.ClassCase
-    value: CamelCase
-  - key: readability-identifier-naming.FunctionCase
-    value: CamelCase
-  - key: readability-identifier-naming.EnumCase
-    value: CamelCase
-  - key: readability-identifier-naming.TypedefCase
-    value: CamelCase
-  # camelBack
-  - key: readability-identifier-naming.VariableCase
-    value: camelBack
-  - key: readability-identifier-naming.ParameterCase
-    value: camelBack
-  ## Constant Variable
-  - key: readability-identifier-naming.GlobalConstantPrefix
-    value: k
-  - key: readability-identifier-naming.GlobalConstantCase
-    value: CamelCase
-  ## Global Variable  
-  - key: readability-identifier-naming.GlobalVariablePrefix
-    value: g
-  - key: readability-identifier-naming.GlobalVariableCase
-    value: CamelCase
-  ## Public members(struct) 
-  - key: readability-identifier-naming.PublicMemberCase
-    value: camelBack
-  ## Private members(class) 
-  - key: readability-identifier-naming.PrivateMemberPrefix
-    value: m_
-  - key: readability-identifier-naming.PrivateMemberCase
-    value: camelBack
-  ## Protected members(class) 
-  - key: readability-identifier-naming.ProtectedMemberPrefix
-    value: m_
-  - key: readability-identifier-naming.ProtectedMemberCase
-    value: CamelCase
+  # === Types: CamelCase ===
+  - { key: readability-identifier-naming.ClassCase,               value: CamelCase }
+  - { key: readability-identifier-naming.StructCase,              value: CamelCase }
+  - { key: readability-identifier-naming.EnumCase,                value: CamelCase }
+  - { key: readability-identifier-naming.TypedefCase,             value: CamelCase }
+  - { key: readability-identifier-naming.TypeAliasCase,           value: CamelCase }
+  - { key: readability-identifier-naming.TemplateParameterCase,   value: CamelCase }
+
+  # === Functions / Methods: CamelCase ===
+  - { key: readability-identifier-naming.FunctionCase,            value: CamelCase }
+  - { key: readability-identifier-naming.MethodCase,              value: CamelCase }
+
+  # === Namespaces: lower_case ===
+  - { key: readability-identifier-naming.NamespaceCase,           value: lower_case }
+
+  # === Variables / Parameters: lower_case ===
+  - { key: readability-identifier-naming.VariableCase,            value: lower_case }
+  - { key: readability-identifier-naming.LocalVariableCase,       value: lower_case }
+  - { key: readability-identifier-naming.ParameterCase,           value: lower_case }
+  - { key: readability-identifier-naming.GlobalVariableCase,      value: lower_case }
+
+  # === Class data members (private / protected): lower_case_ (trailing underscore) ===
+  - { key: readability-identifier-naming.PrivateMemberCase,       value: lower_case }
+  - { key: readability-identifier-naming.PrivateMemberSuffix,     value: _          }
+  - { key: readability-identifier-naming.ProtectedMemberCase,     value: lower_case }
+  - { key: readability-identifier-naming.ProtectedMemberSuffix,   value: _          }
+
+  # === Struct / public members: lower_case (no suffix) ===
+  - { key: readability-identifier-naming.PublicMemberCase,        value: lower_case }
+
+  # === Constants: kCamelCase ===
+  - { key: readability-identifier-naming.ConstantCase,            value: CamelCase  }
+  - { key: readability-identifier-naming.ConstantPrefix,          value: k          }
+  - { key: readability-identifier-naming.ConstantMemberCase,      value: CamelCase  }
+  - { key: readability-identifier-naming.ConstantMemberPrefix,    value: k          }
+  - { key: readability-identifier-naming.GlobalConstantCase,      value: CamelCase  }
+  - { key: readability-identifier-naming.GlobalConstantPrefix,    value: k          }
+  - { key: readability-identifier-naming.StaticConstantCase,      value: CamelCase  }
+  - { key: readability-identifier-naming.StaticConstantPrefix,    value: k          }
+
+  # === Enum constants: kCamelCase ===
+  - { key: readability-identifier-naming.EnumConstantCase,        value: CamelCase  }
+  - { key: readability-identifier-naming.EnumConstantPrefix,      value: k          }
+  - { key: readability-identifier-naming.ScopedEnumConstantCase,  value: CamelCase  }
+  - { key: readability-identifier-naming.ScopedEnumConstantPrefix, value: k         }
+
+  # === Macros: UPPER_CASE ===
+  - { key: readability-identifier-naming.MacroDefinitionCase,     value: UPPER_CASE }
