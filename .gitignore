@@ -43,3 +43,8 @@
 build/
 bin/
 lib/
+dist/
+.cache/
+docs/generated/
+.vscode/launch.json
+.vscode/tasks.json
